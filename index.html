@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbulencias en tierra · El retraso ATFM en los aeropuertos europeos (2019–2025)</title>
+<meta name="description" content="Visualización interactiva del retraso por gestión del tráfico aéreo (ATFM) en los aeropuertos europeos, 2019–2025, con datos abiertos de EUROCONTROL.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#explorar">Saltar al explorador</a>
+
+<header class="hero" role="banner">
+  <p class="kicker">EUROCONTROL · 293 aeropuertos · 44 estados · 2019–2025</p>
+  <h1>Turbulencias en tierra</h1>
+  <p class="lede">Europa ya vuela tanto como antes de la pandemia, pero los vuelos esperan más en tierra. ¿Dónde, cuándo y por qué se acumula el retraso que imponen los aeropuertos?</p>
+  <div class="kpis" aria-label="Cifras clave de 2025">
+    <div class="kpi"><b id="k1">–</b><span>minutos de retraso ATFM de llegada en 2025</span></div>
+    <div class="kpi"><b id="k2">–</b><span>minutos por vuelo en 2025 (0,78 en 2019)</span></div>
+    <div class="kpi"><b id="k3">–</b><span>de retraso por vuelo frente a 2019, con un 0,2 % menos de llegadas</span></div>
+  </div>
+  <details class="explain">
+    <summary>¿Qué es el retraso ATFM de llegada?</summary>
+    <p>Cuando un aeropuerto no puede recibir todas las llegadas previstas (por tormentas, falta de controladores o de capacidad), el gestor de la red europea retiene los vuelos <b>en su aeropuerto de origen</b> antes de despegar. Esos minutos de espera son el retraso ATFM (<i>Air Traffic Flow Management</i>) atribuido al aeropuerto de llegada. <b>No es la puntualidad total</b>: no incluye retrasos de aerolínea, de handling ni en ruta.</p>
+  </details>
+  <p class="scrollhint" aria-hidden="true">Desplázate para empezar ↓</p>
+</header>
+
+<main>
+<!-- ============ O1 ============ -->
+<section class="chapter" id="o1" aria-labelledby="o1-t">
+  <div class="chapter-head">
+    <p class="num">1</p>
+    <h2 id="o1-t">Han vuelto los vuelos, no la capacidad</h2>
+  </div>
+  <div class="scrolly">
+    <div class="steps">
+      <div class="step" data-chart="o1" data-view="line"><div class="card">
+        <p>Cada punto es un mes. La pandemia vació los cielos en 2020 y 2021, y con ellos desapareció el retraso.</p>
+        <p>Pero desde 2023 el retraso por vuelo supera los niveles de 2019, y el peor mes de toda la serie no fue antes de la pandemia, sino <b>mayo de 2023</b>.</p>
+      </div></div>
+      <div class="step" data-chart="o1" data-view="index"><div class="card">
+        <p>Si comparamos cada año con 2019 (= 100), las llegadas vuelven casi exactamente al mismo nivel (<b>99,8</b> en 2025), mientras que el retraso por vuelo se queda por encima (<b id="o1-idx">111</b>).</p>
+        <p>El sistema mueve los mismos aviones, pero los absorbe peor.</p>
+      </div></div>
+      <div class="step" data-chart="o1" data-view="slope"><div class="card">
+        <p>No es igual en todas partes. Cada línea es un aeropuerto con más de 100 llegadas diarias: a la izquierda, 2019; a la derecha, 2025.</p>
+        <p>De los <b id="o1-n">61</b> grandes aeropuertos, <b id="o1-less">31</b> tienen hoy menos tráfico que en 2019 y aun así <b id="o1-lm">15</b> de ellos retrasan más a cada vuelo. Pasa el ratón para ver cada uno.</p>
+      </div></div>
+    </div>
+    <figure class="sticky" aria-describedby="o1-desc">
+      <figcaption><span class="ctitle" id="o1-title"></span><span class="csub" id="o1-sub"></span></figcaption>
+      <div class="chart" id="o1-chart" role="img"></div>
+      <p class="note" id="o1-desc"></p>
+      <button class="tbtn" data-table="o1">Ver los datos en tabla</button>
+      <div class="dtable" id="o1-table" hidden></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ O2 ============ -->
+<section class="chapter" id="o2" aria-labelledby="o2-t">
+  <div class="chapter-head">
+    <p class="num">2</p>
+    <h2 id="o2-t">Cada aeropuerto tiene su propia firma</h2>
+    <p class="intro">El mismo volumen de retraso puede esconder problemas muy distintos. Agrupamos los 16 códigos de causa en cuatro familias:
+      <span class="chip met">Meteorología</span> <span class="chip apt">Capacidad del aeropuerto</span> <span class="chip atc">Control aéreo (capacidad y personal)</span> <span class="chip oth">Disrupciones y otros</span></p>
+  </div>
+  <div class="panel">
+    <div class="controls" role="group" aria-label="Opciones del gráfico de causas">
+      <label>Ordenar por
+        <select id="o2-sort">
+          <option value="dly">Minutos totales</option>
+          <option value="MET">% meteorología</option>
+          <option value="APT">% capacidad del aeropuerto</option>
+          <option value="ATC">% control aéreo</option>
+        </select></label>
+      <label>Aeropuertos
+        <select id="o2-n"><option value="15">Los 15 con más minutos</option><option value="30">Los 30 con más minutos</option></select></label>
+    </div>
+    <div class="chart tall" id="o2-chart" role="img" aria-label="Barras al 100 % con el reparto del retraso por causa en cada aeropuerto, 2023-2025"></div>
+    <p class="note">Minutos de retraso ATFM de llegada 2023–2025. La causa es la que se declara al crear la regulación. Heathrow pierde casi todo su retraso por el tiempo; Atenas y Tel Aviv, por el control aéreo; Ámsterdam y Lisboa, por la capacidad de sus pistas.</p>
+    <button class="tbtn" data-table="o2">Ver los datos en tabla</button>
+    <div class="dtable" id="o2-table" hidden></div>
+  </div>
+  <div class="panel two">
+    <div>
+      <h3>Cuatro tipos de aeropuerto</h3>
+      <p>Un algoritmo de agrupamiento (<i>k-means</i>) clasifica los <b id="o2-nt">82</b> aeropuertos con retraso relevante según el peso de cada causa y cuánto de su retraso cae en verano. Salen cuatro perfiles:</p>
+      <ul class="typos" id="o2-typos"></ul>
+    </div>
+    <div>
+      <div class="chart" id="o2-map" role="img" aria-label="Mapa de Europa con los aeropuertos coloreados por tipología"></div>
+      <p class="note">Tamaño del círculo: minutos de retraso 2023–2025. Color: tipología.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O3 ============ -->
+<section class="chapter" id="o3" aria-labelledby="o3-t">
+  <div class="chapter-head">
+    <p class="num">3</p>
+    <h2 id="o3-t">El retraso llega a ráfagas</h2>
+    <p class="intro">Solo el <b id="o3-pct">8,8 %</b> de los días-aeropuerto tiene algún retraso ATFM, y la mayor parte de los minutos se concentra en unos pocos días malos. Pero hay dos patrones: en los grandes <i>hubs</i> el retraso es casi diario (Ámsterdam tuvo retraso en 1.025 de 1.096 días), mientras que en aeropuertos turísticos como Palma llega a golpes: sus diez peores días suman un tercio del retraso de tres años.</p>
+  </div>
+  <div class="panel two">
+    <div>
+      <div class="chart" id="o3-lorenz" role="img" aria-label="Curva de concentración del retraso"></div>
+      <p class="note">Años sin COVID (2019 y 2022–2025). Ejemplo de lectura: el 1 % de los días-aeropuerto con más retraso acumula el <b id="o3-top">58 %</b> de todos los minutos; en meteorología, el <b id="o3-met">90 %</b>.</p>
+    </div>
+    <div>
+      <h3>Calendario de un aeropuerto</h3>
+      <div class="controls"><label>Aeropuerto <select id="o3-apt"></select></label>
+        <label>Color <select id="o3-color"><option value="dly">Minutos totales</option><option value="cause">Causa principal del día</option></select></label></div>
+      <div class="chart cal" id="o3-cal" role="img"></div>
+      <p class="note" id="o3-calnote">Cada casilla es un día (2023–2025). Pasa el ratón por un día para ver los minutos y la causa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O4 ============ -->
+<section class="chapter" id="o4" aria-labelledby="o4-t">
+  <div class="chapter-head">
+    <p class="num">4</p>
+    <h2 id="o4-t">La congestión no es lineal</h2>
+    <p class="intro">Ordenamos los días de cada aeropuerto grande por su número de llegadas, del más tranquilo (D1) al más cargado (D10). Cuanto más se acerca un aeropuerto a su máximo, más retraso por vuelo.</p>
+  </div>
+  <div class="panel">
+    <div class="controls" role="group" aria-label="Desglose de la congestión">
+      <label>Desglosar por
+        <select id="o4-split"><option value="all">Todos los aeropuertos</option><option value="season">Temporada</option><option value="typology">Tipología</option></select></label>
+    </div>
+    <div class="chart" id="o4-chart" role="img"></div>
+    <p class="note" id="o4-note"></p>
+    <button class="tbtn" data-table="o4">Ver los datos en tabla</button>
+    <div class="dtable" id="o4-table" hidden></div>
+  </div>
+</section>
+
+<!-- ============ O5 ============ -->
+<section class="chapter" id="o5" aria-labelledby="o5-t">
+  <div class="chapter-head">
+    <p class="num">5</p>
+    <h2 id="o5-t">La geografía del verano</h2>
+    <p class="intro">Entre junio y septiembre se concentra casi la mitad de los minutos de retraso del año. Mueve el control de mes o pulsa ▶ para ver cómo se desplaza el retraso por Europa.</p>
+  </div>
+  <div class="panel">
+    <div class="controls" role="group" aria-label="Controles del mapa">
+      <button id="o5-play" class="btn" aria-label="Reproducir la animación por meses">▶</button>
+      <label class="grow">Mes: <b id="o5-label">julio de 2025</b>
+        <input type="range" id="o5-month" min="0" max="83" value="78" aria-label="Mes mostrado en el mapa"></label>
+      <label>Tamaño
+        <select id="o5-size"><option value="dly">Minutos totales</option><option value="rate">Minutos por vuelo</option></select></label>
+      <label class="check"><input type="checkbox" id="o5-spain"> Resaltar España</label>
+    </div>
+    <div class="chart map" id="o5-map" role="img"></div>
+    <p class="note">Círculos: aeropuertos con al menos 10 llegadas diarias. Color: causa con más minutos ese mes. Con «minutos por vuelo», los aeropuertos con menos de 300 llegadas en el mes no se dibujan.</p>
+  </div>
+  <div class="panel">
+    <h3>¿Y las personas? Una estimación de pasajeros-minuto</h3>
+    <p>Multiplicando los minutos de retraso por los pasajeros medios de cada vuelo (Eurostat) se obtiene una estimación del tiempo de espera acumulado por los pasajeros en 2025. Solo para aeropuertos con datos de Eurostat (UE, EFTA y candidatos).</p>
+    <div class="chart" id="o5-pax" role="img"></div>
+    <p class="note">Estimación: minutos de retraso × (pasajeros a bordo ÷ movimientos). No es un recuento de afectados. Las barras de los aeropuertos españoles van resaltadas.</p>
+  </div>
+</section>
+
+<!-- ============ Explorador ============ -->
+<section class="chapter" id="explorar" aria-labelledby="ex-t">
+  <div class="chapter-head">
+    <p class="num">↳</p>
+    <h2 id="ex-t">Explora tu aeropuerto</h2>
+    <p class="intro">Escribe o elige un aeropuerto para ver su evolución, sus causas y su comparación con la red.</p>
+  </div>
+  <div class="panel">
+    <div class="controls">
+      <label class="grow">Aeropuerto
+        <input list="ex-list" id="ex-apt" placeholder="Por ejemplo: Madrid, Palma, LEBL…" autocomplete="off">
+        <datalist id="ex-list"></datalist></label>
+    </div>
+    <div class="exhead" id="ex-head" aria-live="polite"></div>
+    <div class="grid3">
+      <div><div class="chart small" id="ex-rate" role="img"></div></div>
+      <div><div class="chart small" id="ex-cause" role="img"></div></div>
+      <div><div class="chart small" id="ex-month" role="img"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter end" aria-labelledby="end-t">
+  <h2 id="end-t">Lo que nos dicen los datos</h2>
+  <div class="take">
+    <div><b>Volamos igual, esperamos más</b>En 2025 Europa recuperó el tráfico de 2019, pero cada vuelo acumula un 11 % más de retraso en tierra.</div>
+    <div><b>Clima y organización, a partes casi iguales</b>La meteorología explica el 43 % del retraso de 2025; la capacidad y el personal del control aéreo, el 25 % (19 % en 2019).</div>
+    <div><b>Pocos días, pocos aeropuertos</b>El 1 % de los días-aeropuerto con más retraso acumula el 58 % de los minutos, y diez aeropuertos generan cerca del 60 %.</div>
+  </div>
+  <h3>Limitaciones</h3>
+  <ul class="lim">
+    <li>Solo mide el retraso ATFM atribuido al aeropuerto de llegada: no es la puntualidad que vive el pasajero.</li>
+    <li>La causa es la declarada al crear la regulación, no una causa verificada.</li>
+    <li>Los días sin datos de retraso se han tratado como días sin regulación (cero minutos) al sumar.</li>
+    <li>Los pasajeros-minuto son una estimación y solo cubren los aeropuertos incluidos en Eurostat.</li>
+    <li>Las relaciones que se muestran son asociaciones, no relaciones causales.</li>
+  </ul>
+  <h3>Accesibilidad</h3>
+  <p>Paleta comprobada para daltonismo, identidad nunca solo por color (etiquetas y leyendas), tablas de datos alternativas, controles accesibles con teclado y animación más lenta si el sistema pide reducir el movimiento.</p>
+</section>
+</main>
+
+<footer>
+  <p><b>Carlos Gracia Ruiz</b> — Máster Universitario en Ciencia de Datos (UOC) — Visualización de datos · Práctica final</p>
+  <p>Datos: EUROCONTROL Aviation Intelligence Portal (<i>Airport arrival ATFM delays</i>, <i>Airport traffic</i>); OurAirports (dominio público); Eurostat (<i>avia_paoa</i>); Eurostat GISCO (límites de países). Preparación: Python (pandas, scikit-learn). Gráficos: Plotly.js, D3.js y Scrollama. Código con licencia MIT.</p>
+</footer>
+
+<div class="tooltip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="lib/plotly-2.35.2.min.js"></script>
+<script src="lib/d3.v7.min.js"></script>
+<script src="lib/scrollama.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
